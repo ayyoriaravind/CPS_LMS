@@ -1,0 +1,28 @@
+{
+  "name": "cps_lms",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently --names \"SERVER,CLIENT\" --prefix-colors \"magenta,cyan\" \"npm run dev --prefix cps_lms_server\" \"npm run dev --prefix cps_lms_client\"",
+    "build": "npm run build --prefix cps_lms_client && npm run build --prefix cps_lms_server",
+    "install:all": "npm install && npm install --prefix cps_lms_server && npm install --prefix cps_lms_client",
+    "server": "npm run dev --prefix cps_lms_server",
+    "client": "npm run dev --prefix cps_lms_client"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayyoriaravind/CPS_LMS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ayyoriaravind/CPS_LMS/issues"
+  },
+  "homepage": "https://github.com/ayyoriaravind/CPS_LMS#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

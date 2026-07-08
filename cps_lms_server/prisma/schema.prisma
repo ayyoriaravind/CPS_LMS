@@ -1,0 +1,154 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                   String                 @id @default(uuid())
+  email                String                 @unique
+  passwordHash         String
+  name                 String
+  role                 String                 @default("STUDENT") // "STUDENT", "INSTRUCTOR", "ADMIN"
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  coursesTaught        Course[]               @relation("TaughtCourses")
+  enrollments          Enrollment[]
+  lessonProgresses     LessonProgress[]
+  quizSubmissions      QuizSubmission[]
+  assignmentSubmissions AssignmentSubmission[]
+}
+
+model Course {
+  id           String       @id @default(uuid())
+  title        String
+  description  String
+  thumbnailUrl String?
+  category     String
+  level        String       @default("BEGINNER") // "BEGINNER", "INTERMEDIATE", "ADVANCED"
+  instructorId String
+  instructor   User         @relation("TaughtCourses", fields: [instructorId], references: [id], onDelete: Cascade)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  modules      Module[]
+  enrollments  Enrollment[]
+}
+
+model Module {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  order       Int
+  courseId    String
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  lessons     Lesson[]
+  quizzes     Quiz[]
+  assignments Assignment[]
+}
+
+model Lesson {
+  id               String           @id @default(uuid())
+  title            String
+  content          String?          // Text/Markdown content
+  videoUrl         String?
+  fileUrl          String?          // Slides/PDFs
+  order            Int
+  moduleId         String
+  module           Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  lessonProgresses LessonProgress[]
+}
+
+model Enrollment {
+  id        String   @id @default(uuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress  Float    @default(0.0) // Enrollment progress percentage (0 - 100)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([studentId, courseId])
+}
+
+model LessonProgress {
+  id          String    @id @default(uuid())
+  studentId   String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonId    String
+  lesson      Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([studentId, lessonId])
+}
+
+model Quiz {
+  id              String           @id @default(uuid())
+  title           String
+  description     String?
+  moduleId        String
+  module          Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  questions       QuizQuestion[]
+  quizSubmissions QuizSubmission[]
+}
+
+model QuizQuestion {
+  id            String   @id @default(uuid())
+  questionText  String
+  options       String   // JSON string of options array: ["A", "B", "C", "D"]
+  correctAnswer String   // Correct option text or index
+  quizId        String
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+model QuizSubmission {
+  id        String   @id @default(uuid())
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  score     Float
+  maxScore  Float
+  passed    Boolean
+  createdAt DateTime @default(now())
+}
+
+model Assignment {
+  id                    String                 @id @default(uuid())
+  title                 String
+  instruction           String                 // Markdown description/questions
+  dueDate               DateTime?
+  moduleId              String
+  module                Module                 @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  assignmentSubmissions AssignmentSubmission[]
+}
+
+model AssignmentSubmission {
+  id             String   @id @default(uuid())
+  assignmentId   String
+  assignment     Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  submissionText String?
+  submissionUrl  String?  // File link/PDF
+  grade          Float?
+  feedback       String?
+  status         String   @default("PENDING") // "PENDING", "GRADED"
+  submittedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([studentId, assignmentId])
+}
