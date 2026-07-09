@@ -5,124 +5,151 @@ const navStyles = `
 .navbar {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 64px;
-  background: rgba(10, 10, 18, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  height: var(--nav-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 32px;
+  padding: 0 28px;
   z-index: 1000;
-  font-family: 'Inter', system-ui, sans-serif;
+  gap: 16px;
 }
+
 .nav-brand {
   display: flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  color: var(--text-h);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+.nav-brand:hover { text-decoration: none; color: var(--text-h); }
+
+.nav-brand-mark {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
   color: #fff;
-  font-size: 18px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -1px;
+  flex-shrink: 0;
 }
-.nav-brand-icon {
-  width: 32px; height: 32px;
-  background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-}
+
+.nav-brand-text { display: flex; align-items: baseline; gap: 3px; }
+.nav-brand-text strong { font-weight: 800; color: var(--text-h); }
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   list-style: none;
-  margin: 0; padding: 0;
+  flex: 1;
+  padding: 0 20px;
 }
+
 .nav-link {
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.65);
+  padding: 7px 13px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s, color 0.15s;
+  display: block;
 }
 .nav-link:hover {
-  background: rgba(255,255,255,0.06);
-  color: #fff;
+  background: var(--bg-2);
+  color: var(--text-h);
+  text-decoration: none;
 }
 .nav-link.active {
-  background: rgba(168, 85, 247, 0.15);
-  color: #a855f7;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
 }
+
 .nav-right {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
+
 .nav-user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
+
 .nav-avatar {
-  width: 34px; height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--mono);
+  flex-shrink: 0;
 }
+
 .nav-user-info {
   display: flex;
   flex-direction: column;
+  line-height: 1.2;
 }
+
 .nav-username {
   font-size: 13px;
   font-weight: 600;
-  color: #fff;
-  line-height: 1.2;
+  color: var(--text-h);
 }
+
 .nav-role {
   font-size: 10px;
-  color: rgba(255,255,255,0.45);
+  color: var(--text-dim);
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  line-height: 1.2;
+  letter-spacing: 0.7px;
+  font-family: var(--mono);
 }
+
+.nav-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
 .nav-logout {
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  color: #f87171;
   font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
 }
-.nav-logout:hover {
-  background: rgba(239, 68, 68, 0.2);
-}
-.nav-spacer { height: 64px; }
 `;
 
 const roleLinks: Record<string, { to: string; label: string }[]> = {
   STUDENT: [
-    { to: '/dashboard', label: '🏠 Home' },
-    { to: '/courses', label: '📚 Courses' },
+    { to: '/dashboard', label: 'Dashboard' },
+    { to: '/courses',   label: 'Courses' },
   ],
   INSTRUCTOR: [
-    { to: '/instructor', label: '🏠 Home' },
-    { to: '/courses', label: '📚 Courses' },
+    { to: '/instructor', label: 'Dashboard' },
+    { to: '/courses',    label: 'Courses' },
   ],
   ADMIN: [
-    { to: '/admin', label: '🏠 Home' },
-    { to: '/courses', label: '📚 Courses' },
+    { to: '/admin',   label: 'Dashboard' },
+    { to: '/courses', label: 'Courses' },
   ],
 };
 
@@ -141,6 +168,11 @@ export default function Navbar() {
     .join('')
     .toUpperCase();
 
+  const homeHref =
+    user.role === 'ADMIN' ? '/admin' :
+    user.role === 'INSTRUCTOR' ? '/instructor' :
+    '/dashboard';
+
   const handleLogout = () => {
     logout();
     navigate('/login');
@@ -150,17 +182,21 @@ export default function Navbar() {
     <>
       <style dangerouslySetInnerHTML={{ __html: navStyles }} />
       <nav className="navbar">
-        <Link to={user.role === 'ADMIN' ? '/admin' : user.role === 'INSTRUCTOR' ? '/instructor' : '/dashboard'} className="nav-brand">
-          <div className="nav-brand-icon">🛡️</div>
-          CPS LMS
+        {/* Brand */}
+        <Link to={homeHref} className="nav-brand">
+          <span className="nav-brand-mark">CPS</span>
+          <span className="nav-brand-text">
+            <strong>LMS</strong>
+          </span>
         </Link>
 
+        {/* Navigation links */}
         <ul className="nav-links">
           {links.map((link) => (
             <li key={link.to}>
               <Link
                 to={link.to}
-                className={`nav-link ${location.pathname === link.to ? 'active' : ''}`}
+                className={`nav-link ${location.pathname === link.to || location.pathname.startsWith(link.to + '/') ? 'active' : ''}`}
               >
                 {link.label}
               </Link>
@@ -168,6 +204,7 @@ export default function Navbar() {
           ))}
         </ul>
 
+        {/* Right: user info + logout */}
         <div className="nav-right">
           <div className="nav-user">
             <div className="nav-avatar">{initials}</div>
@@ -176,12 +213,15 @@ export default function Navbar() {
               <span className="nav-role">{user.role}</span>
             </div>
           </div>
-          <button className="nav-logout" onClick={handleLogout}>
-            Sign Out
+          <div className="nav-divider" />
+          <button className="btn btn-secondary btn-sm nav-logout" onClick={handleLogout}>
+            Sign out
           </button>
         </div>
       </nav>
-      <div className="nav-spacer" />
+
+      {/* Spacer so content doesn't hide under fixed navbar */}
+      <div style={{ height: 'var(--nav-h)' }} />
     </>
   );
 }

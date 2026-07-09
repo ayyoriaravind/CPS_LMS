@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 // Custom SVG Icons to keep the file fully self-contained without npm packages
@@ -51,13 +51,6 @@ const ShieldLogo = () => (
   </svg>
 );
 
-const InfoIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="10" />
-    <line x1="12" y1="16" x2="12" y2="12" />
-    <line x1="12" y1="8" x2="12.01" y2="8" />
-  </svg>
-);
 
 const AlertTriangleIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -70,65 +63,20 @@ const AlertTriangleIcon = () => (
 // Gorgeous styling sheet dynamically loaded with the component
 const styles = `
 .login-container {
-  margin:0;
-  padding:0;
+  margin: 0;
+  padding: 0;
   display: flex;
   min-height: 100vh;
   width: 100%;
-  position:relative;
+  position: relative;
   top: 0;
   left: 0;
   z-index: 9999;
   background-color: var(--bg);
   font-family: var(--sans);
   color: var(--text);
-  overflow-y:auto;
+  overflow-y: auto;
   box-sizing: border-box;
-}
-
-.bg-blobs {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.12;
-  animation: blob-float 15s infinite ease-in-out;
-}
-
-.blob-1 {
-  width: 600px;
-  height: 600px;
-  background: var(--accent);
-  top: -150px;
-  left: -150px;
-}
-
-.blob-2 {
-  width: 500px;
-  height: 500px;
-  background: #3b82f6;
-  bottom: -100px;
-  right: -100px;
-  animation-delay: -7.5s;
-}
-
-@keyframes blob-float {
-  0%, 100% {
-    transform: translateY(0) scale(1) rotate(0deg);
-  }
-  50% {
-    transform: translateY(40px) scale(1.08) rotate(180deg);
-  }
 }
 
 .info-panel {
@@ -137,22 +85,11 @@ const styles = `
   flex-direction: column;
   justify-content: center;
   padding: 80px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+  background: var(--bg);
   border-right: 1px solid var(--border);
   position: relative;
   overflow: hidden;
   text-align: left;
-}
-
-.info-panel::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 20% 30%, rgba(170, 59, 255, 0.03) 0%, transparent 70%);
-  pointer-events: none;
 }
 
 .auth-panel {
@@ -163,6 +100,7 @@ const styles = `
   align-items: center;
   padding: 40px;
   position: relative;
+  background-color: var(--bg);
   overflow-y: auto;
 }
 
@@ -193,25 +131,26 @@ const styles = `
 .brand-logo {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, var(--accent) 0%, #3b82f6 100%);
-  border-radius: 12px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  box-shadow: 0 8px 16px rgba(170, 59, 255, 0.25);
+  color: var(--accent);
 }
 
 .brand-name {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-h);
   letter-spacing: -0.5px;
+  font-family: var(--mono);
 }
 
 .info-title {
   font-size: 44px;
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--text-h);
   margin-bottom: 24px;
@@ -219,9 +158,8 @@ const styles = `
 }
 
 .info-title span {
-  background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .info-desc {
@@ -248,8 +186,9 @@ const styles = `
 .feature-icon {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -283,10 +222,11 @@ const styles = `
 
 .stat-item h3 {
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-h);
   margin: 0 0 4px 0;
   letter-spacing: -0.5px;
+  font-family: var(--mono);
 }
 
 .stat-item p {
@@ -301,34 +241,12 @@ const styles = `
 .auth-card {
   width: 100%;
   max-width: 440px;
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
   padding: 40px;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: none;
   box-sizing: border-box;
-  animation: card-appear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes card-appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .auth-card {
-    background: rgba(22, 23, 29, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
 }
 
 .auth-header {
@@ -338,7 +256,7 @@ const styles = `
 
 .auth-header h2 {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-h);
   margin: 0 0 8px 0;
   letter-spacing: -0.5px;
@@ -352,9 +270,10 @@ const styles = `
 
 .tabs-container {
   display: flex;
-  background: var(--social-bg);
-  padding: 5px;
-  border-radius: 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 6px;
   margin-bottom: 28px;
 }
 
@@ -364,23 +283,17 @@ const styles = `
   border: none;
   padding: 10px 0;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   cursor: pointer;
-  transition: all 0.25s ease;
-  border-radius: 10px;
+  transition: all 0.2s ease;
+  border-radius: 4px;
 }
 
 .tab-btn.active {
   color: var(--text-h);
   background: var(--bg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-@media (prefers-color-scheme: dark) {
-  .tab-btn.active {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  }
+  border: 1px solid var(--border);
 }
 
 .form-group {
@@ -390,11 +303,12 @@ const styles = `
 
 .form-label {
   display: block;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-h);
   margin-bottom: 8px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.5px;
+  font-family: var(--mono);
 }
 
 .input-wrapper {
@@ -416,23 +330,23 @@ const styles = `
 .form-input {
   width: 100%;
   padding: 14px 16px 14px 44px;
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
   font-size: 14px;
   color: var(--text-h);
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease;
   box-sizing: border-box;
 }
 
 .form-input::placeholder {
-  color: #a0aec0;
+  color: var(--text);
+  opacity: 0.7;
 }
 
 .form-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-bg);
 }
 
 .password-toggle {
@@ -461,12 +375,12 @@ const styles = `
 }
 
 .role-card {
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   padding: 10px 4px;
   text-align: center;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s, background-color 0.2s;
   background: var(--bg);
 }
 
@@ -478,8 +392,6 @@ const styles = `
   border-color: var(--accent);
   background: var(--accent-bg);
   color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(170, 59, 255, 0.12);
 }
 
 .role-card-icon {
@@ -489,7 +401,7 @@ const styles = `
 }
 
 .role-card-label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   display: block;
 }
@@ -533,35 +445,28 @@ const styles = `
 .submit-btn {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%);
+  background: var(--accent);
   border: none;
-  border-radius: 12px;
+  border-radius: 4px;
   color: white;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 6px 20px rgba(170, 59, 255, 0.25);
+  box-shadow: none;
 }
 
 .submit-btn:hover {
-  transform: translateY(-1.5px);
-  box-shadow: 0 8px 24px rgba(170, 59, 255, 0.35);
-}
-
-.submit-btn:active {
-  transform: translateY(0);
+  background-color: #9224eb;
 }
 
 .submit-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
 .spinner {
@@ -579,7 +484,7 @@ const styles = `
 
 .alert {
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 13px;
   margin-bottom: 20px;
   display: flex;
@@ -633,6 +538,7 @@ const styles = `
   color: var(--text);
   margin-bottom: 10px;
   letter-spacing: 0.8px;
+  font-family: var(--mono);
 }
 
 .demo-chips {
@@ -642,9 +548,9 @@ const styles = `
 }
 
 .demo-chip {
-  background: var(--social-bg);
+  background: var(--code-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 600;
@@ -655,7 +561,7 @@ const styles = `
 
 .demo-chip:hover {
   background: var(--accent-bg);
-  border-color: var(--accent-border);
+  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -664,10 +570,11 @@ const styles = `
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  border-radius: 20px;
+  border-radius: 4px;
   font-size: 11px;
   font-weight: 700;
   margin-top: 8px;
+  font-family: var(--mono);
 }
 
 .mode-badge.offline {
@@ -676,14 +583,13 @@ const styles = `
 }
 
 .mode-badge.online {
-  background-color: rgba(16, 185, 129, 0.1);
-  color: #059669;
+  background-color: var(--accent-bg);
+  color: var(--accent);
 }
 `;
 
 export default function Login() {
   const { user, login, register } = useAuth();
-  const navigate = useNavigate();
 
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
@@ -783,12 +689,6 @@ export default function Login() {
     <div className="login-container">
       {/* Styles injection */}
       <style dangerouslySetInnerHTML={{ __html: styles }} />
-
-      {/* Modern Background Bubbles */}
-      <div className="bg-blobs">
-        <div className="blob blob-1"></div>
-        <div className="blob blob-2"></div>
-      </div>
 
       {/* Left Pane - Premium LMS Showcase */}
       <div className="info-panel">

@@ -1,15 +1,25 @@
-import dotenv from 'dotenv';
-// Load environment variables before importing other local modules
-dotenv.config();
+import './loadEnv';
 
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import apiRouter from './routes';
+import prisma from './config/db';
 import { errorMiddleware, notFoundMiddleware } from './middleware/errorMiddleware';
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
+
+// Validate required environment variables early
+const requiredEnv = ['DATABASE_URL', 'JWT_SECRET'] as const;
+const missingEnv = requiredEnv.filter((key) => !process.env[key]);
+if (missingEnv.length > 0) {
+  console.error(
+    `[startup] Missing required environment variables: ${missingEnv.join(', ')}`
+  );
+  console.error('[startup] Copy env_template to .env or run: npm run setup');
+  process.exit(1);
+}
 
 // Enable CORS — allow Vite dev server in development, all origins in production
 const corsOptions =
@@ -34,8 +44,8 @@ app.use((req, res, next) => {
 // Base API route
 app.use('/api', apiRouter);
 
-// Health check endpoint
-app.get('/health', (req, res) => {
+// Health check endpoint (root-level alias)
+app.get('/health', (_req, res) => {
   res.status(200).json({
     status: 'success',
     message: 'CPS LMS API Server is running smoothly',
@@ -58,26 +68,55 @@ if (process.env.NODE_ENV === 'production') {
 // Global error handling middleware
 app.use(errorMiddleware);
 
-// Start listening
-const server = app.listen(PORT, () => {
-  console.log(`=========================================`);
-  console.log(`🚀 CPS LMS Server running in ${process.env.NODE_ENV || 'development'} mode`);
-  console.log(`🔌 Listening on port ${PORT}`);
-  console.log(`🔗 API URL: http://localhost:${PORT}/api`);
-  console.log(`=========================================`);
-});
+async function startServer(): Promise<void> {
+  try {
+    await prisma.$connect();
+    console.log('[startup] Database connected');
+  } catch (err) {
+    console.error('[startup] Database connection failed');
+    console.error(err);
+    console.error('[startup] Run: npm run setup');
+    process.exit(1);
+  }
 
-// Handle unhandled rejections and uncaught exceptions
-process.on('unhandledRejection', (err: Error) => {
-  console.error('UNHANDLED REJECTION! 💥 Shutting down...');
-  console.error(err.name, err.message, err.stack);
-  server.close(() => {
+  const server = app.listen(PORT, () => {
+    console.log(`=========================================`);
+    console.log(`CPS LMS Server running in ${process.env.NODE_ENV || 'development'} mode`);
+    console.log(`Listening on port ${PORT}`);
+    console.log(`API URL: http://localhost:${PORT}/api`);
+    console.log(`Health:  http://localhost:${PORT}/api/health`);
+    console.log(`=========================================`);
+  });
+
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`[startup] Port ${PORT} is already in use. Stop the other process or set PORT in .env`);
+    } else {
+      console.error('[startup] Server failed to start:', err.message);
+    }
     process.exit(1);
   });
-});
 
-process.on('uncaughtException', (err: Error) => {
-  console.error('UNCAUGHT EXCEPTION! 💥 Shutting down...');
-  console.error(err.name, err.message, err.stack);
-  process.exit(1);
-});
+  // Handle unhandled rejections
+  process.on('unhandledRejection', (reason: unknown) => {
+    console.error('UNHANDLED REJECTION! Shutting down...');
+    console.error(reason);
+    server.close(() => {
+      process.exit(1);
+    });
+  });
+
+  // Graceful shutdown
+  const shutdown = async (signal: string) => {
+    console.log(`[shutdown] ${signal} received — closing server`);
+    server.close(async () => {
+      await prisma.$disconnect();
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+startServer();

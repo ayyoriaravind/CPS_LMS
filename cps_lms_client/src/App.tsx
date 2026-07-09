@@ -14,7 +14,6 @@ import AdminDashboard from './pages/AdminDashboard';
 // Global spin animation used by ProtectedRoute loading state
 const globalStyles = `
   @keyframes spin { to { transform: rotate(360deg); } }
-  body { background: #0a0a12; }
 `;
 
 export default function App() {

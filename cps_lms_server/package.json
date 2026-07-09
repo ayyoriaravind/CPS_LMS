@@ -4,11 +4,14 @@
   "description": "Server-side application for CPS LMS",
   "main": "dist/index.js",
   "scripts": {
+    "setup": "node scripts/ensure-env.mjs && prisma generate && prisma migrate deploy",
+    "predev": "npm run setup",
     "dev": "nodemon src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
+    "start": "node -r dotenv/config dist/index.js",
+    "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "ts-node prisma/seed.ts"
   },
   "keywords": [],

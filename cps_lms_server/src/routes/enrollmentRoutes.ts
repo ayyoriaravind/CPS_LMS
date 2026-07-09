@@ -10,6 +10,12 @@ const router = Router();
 
 router.use(authenticate);
 
+// Primary routes (match client API)
+router.post('/', enrollInCourse);
+router.get('/my', getMyEnrollments);
+router.patch('/progress/:lessonId', updateLessonProgress);
+
+// Legacy aliases
 router.post('/enroll', enrollInCourse);
 router.get('/my-courses', getMyEnrollments);
 router.post('/lessons/:lessonId/progress', updateLessonProgress);

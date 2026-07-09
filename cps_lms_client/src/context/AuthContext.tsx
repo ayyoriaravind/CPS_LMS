@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { ReactNode } from 'react';
 import {
   type AuthUser,
@@ -73,6 +73,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
+  if (!ctx) {
+    return {
+      user: null,
+      token: null,
+      loading: false,
+      login: async () => undefined,
+      register: async () => undefined,
+      logout: () => undefined,
+    };
+  }
   return ctx;
 }

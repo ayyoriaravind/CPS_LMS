@@ -3,50 +3,71 @@ import Navbar from '../components/Navbar';
 import api from '../lib/api';
 
 const styles = `
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-* { box-sizing: border-box; margin: 0; padding: 0; }
-.admin-page { min-height: 100vh; background: #0a0a12; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; }
-.admin-content { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-.admin-header { margin-bottom: 40px; }
-.admin-header h1 { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -0.8px; margin-bottom: 8px; }
-.admin-header p { font-size: 15px; color: rgba(255,255,255,0.45); }
-.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 40px; }
-.stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; transition: border-color 0.2s; }
-.stat-card:hover { border-color: rgba(168,85,247,0.3); }
-.stat-icon { font-size: 28px; margin-bottom: 12px; }
-.stat-value { font-size: 34px; font-weight: 800; color: #fff; letter-spacing: -1px; margin-bottom: 4px; }
-.stat-label { font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-.tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.04); border-radius: 12px; padding: 4px; margin-bottom: 28px; width: fit-content; }
-.tab { padding: 9px 18px; border-radius: 9px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.2s; border: none; background: none; }
-.tab.active { background: rgba(168,85,247,0.15); color: #a855f7; }
-.table-wrap { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; overflow: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 600px; }
-th { text-align: left; padding: 10px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.35); border-bottom: 1px solid rgba(255,255,255,0.08); }
-td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; vertical-align: middle; }
-tr:last-child td { border-bottom: none; }
-tr:hover td { background: rgba(255,255,255,0.02); }
-.cell-primary { font-weight: 600; color: #fff; }
-.cell-muted { color: rgba(255,255,255,0.45); }
-.badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-.badge-student { background: rgba(59,130,246,0.15); color: #60a5fa; }
-.badge-instructor { background: rgba(168,85,247,0.15); color: #a855f7; }
-.badge-admin { background: rgba(245,158,11,0.15); color: #fbbf24; }
-.badge-purple { background: rgba(168,85,247,0.15); color: #a855f7; }
-.badge-blue   { background: rgba(59,130,246,0.15);  color: #60a5fa; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.spinner-sm { width: 28px; height: 28px; border: 2px solid rgba(168,85,247,0.2); border-top-color: #a855f7; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 60px auto; }
-.search-input { width: 100%; max-width: 360px; padding: 11px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 14px; outline: none; margin-bottom: 20px; }
-.search-input::placeholder { color: rgba(255,255,255,0.3); }
-.search-input:focus { border-color: #a855f7; }
-`;
-
-interface UserRow {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-  createdAt: string;
+/* ── Admin tabs ───────────────────────────────────── */
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  width: fit-content;
+  margin-bottom: 24px;
 }
+.admin-tab {
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  border: none;
+  background: none;
+  font-family: var(--sans);
+}
+.admin-tab.active {
+  background: var(--bg);
+  color: var(--text-h);
+  box-shadow: var(--shadow);
+}
+.admin-tab:not(.active):hover { color: var(--text-h); }
+
+/* ── Search ───────────────────────────────────────── */
+.admin-search {
+  max-width: 340px;
+  margin-bottom: 20px;
+}
+
+/* ── Users coming soon ────────────────────────────── */
+.coming-soon-card {
+  background: var(--amber-bg);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  text-align: center;
+}
+.coming-soon-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+.coming-soon-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+.coming-soon-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+.coming-soon-desc code {
+  background: var(--code-bg);
+  color: var(--text-h);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+`;
 
 interface Course {
   id: string;
@@ -58,20 +79,16 @@ interface Course {
 }
 
 export default function AdminDashboard() {
-  const [tab, setTab] = useState<'users' | 'courses'>('users');
-  const [users, setUsers] = useState<UserRow[]>([]);
+  const [tab, setTab] = useState<'courses' | 'users'>('courses');
   const [courses, setCourses] = useState<Course[]>([]);
   const [search, setSearch] = useState('');
-  const [loadingU, setLoadingU] = useState(true);
   const [loadingC, setLoadingC] = useState(true);
 
   useEffect(() => {
-    // Fetch all courses (admin sees all)
-    api.get('/courses').then((r) => setCourses(r.data.data.courses)).catch(console.error).finally(() => setLoadingC(false));
-    // Fetch all users via /auth/me won't list all — we'll fake a users list from course instructors for now
-    // In a real app, there would be a GET /users admin endpoint
-    // For now show a friendly note
-    setLoadingU(false);
+    api.get('/courses')
+      .then((r) => setCourses(r.data.data.courses))
+      .catch(console.error)
+      .finally(() => setLoadingC(false));
   }, []);
 
   const filteredCourses = courses.filter(
@@ -81,53 +98,72 @@ export default function AdminDashboard() {
   );
 
   const totalEnrollments = courses.reduce((s, c) => s + (c._count?.enrollments ?? 0), 0);
+  const totalModules = courses.reduce((s, c) => s + (c._count?.modules ?? 0), 0);
 
   return (
-    <div className="admin-page">
+    <div className="page-wrap">
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <Navbar />
-      <div className="admin-content">
-        <div className="admin-header">
-          <h1>Admin Control Panel 🔑</h1>
+      <div className="page-content">
+
+        {/* Header */}
+        <div className="page-header">
+          <h1>Admin Control Panel</h1>
           <p>Full visibility into the platform — courses, users, and enrollments.</p>
         </div>
 
+        {/* Stats */}
         <div className="stats-row">
           <div className="stat-card">
-            <div className="stat-icon">📚</div>
-            <div className="stat-value">{courses.length}</div>
-            <div className="stat-label">Total Courses</div>
+            <span className="stat-card-icon">📚</span>
+            <div className="stat-card-value">{courses.length}</div>
+            <div className="stat-card-label">Total Courses</div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon">👥</div>
-            <div className="stat-value">{totalEnrollments}</div>
-            <div className="stat-label">Enrollments</div>
+            <span className="stat-card-icon">👥</span>
+            <div className="stat-card-value">{totalEnrollments}</div>
+            <div className="stat-card-label">Enrollments</div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon">📦</div>
-            <div className="stat-value">{courses.reduce((s, c) => s + (c._count?.modules ?? 0), 0)}</div>
-            <div className="stat-label">Total Modules</div>
+            <span className="stat-card-icon">📦</span>
+            <div className="stat-card-value">{totalModules}</div>
+            <div className="stat-card-label">Total Modules</div>
           </div>
         </div>
 
-        <div className="tabs">
-          <button className={`tab ${tab === 'courses' ? 'active' : ''}`} onClick={() => setTab('courses')}>📚 Courses</button>
-          <button className={`tab ${tab === 'users' ? 'active' : ''}`} onClick={() => setTab('users')}>👥 Users</button>
+        {/* Tabs */}
+        <div className="admin-tabs">
+          <button
+            className={`admin-tab ${tab === 'courses' ? 'active' : ''}`}
+            onClick={() => setTab('courses')}
+          >
+            Courses
+          </button>
+          <button
+            className={`admin-tab ${tab === 'users' ? 'active' : ''}`}
+            onClick={() => setTab('users')}
+          >
+            Users
+          </button>
         </div>
 
+        {/* Courses tab */}
         {tab === 'courses' && (
           <>
-            <input
-              className="search-input"
-              placeholder="🔍 Search courses or instructors..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+            <div className="admin-search">
+              <input
+                className="form-input"
+                placeholder="Search by title or instructor…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
             {loadingC ? (
-              <div className="spinner-sm" />
+              <div className="spinner" />
             ) : (
               <div className="table-wrap">
-                <table>
+                <table className="data-table">
                   <thead>
                     <tr>
                       <th>Title</th>
@@ -139,14 +175,22 @@ export default function AdminDashboard() {
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredCourses.map((c) => (
+                    {filteredCourses.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} style={{ textAlign: 'center', padding: '32px', color: 'var(--text-dim)' }}>
+                          No courses match your search.
+                        </td>
+                      </tr>
+                    ) : filteredCourses.map((c) => (
                       <tr key={c.id}>
-                        <td className="cell-primary">{c.title}</td>
-                        <td className="cell-muted">{c.instructor?.name ?? '—'}</td>
+                        <td className="td-primary">{c.title}</td>
+                        <td style={{ fontSize: 13, fontFamily: 'var(--mono)', color: 'var(--text)' }}>
+                          {c.instructor?.name ?? '—'}
+                        </td>
                         <td><span className="badge badge-purple">{c.category || '—'}</span></td>
                         <td><span className="badge badge-blue">{c.level || '—'}</span></td>
-                        <td>{c._count?.modules ?? 0}</td>
-                        <td>{c._count?.enrollments ?? 0}</td>
+                        <td style={{ fontFamily: 'var(--mono)', fontSize: 13 }}>{c._count?.modules ?? 0}</td>
+                        <td style={{ fontFamily: 'var(--mono)', fontSize: 13 }}>{c._count?.enrollments ?? 0}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -156,20 +200,14 @@ export default function AdminDashboard() {
           </>
         )}
 
+        {/* Users tab — coming soon */}
         {tab === 'users' && (
-          <div style={{
-            background: 'rgba(245,158,11,0.06)',
-            border: '1px solid rgba(245,158,11,0.2)',
-            borderRadius: 14,
-            padding: '28px 32px',
-            color: '#fbbf24',
-            fontSize: 14,
-            lineHeight: 1.6,
-          }}>
-            <div style={{ fontSize: 24, marginBottom: 12 }}>🔒</div>
-            <strong>Users endpoint not yet exposed.</strong>
-            <p style={{ marginTop: 8, color: 'rgba(255,255,255,0.45)' }}>
-              Add a <code style={{ background: 'rgba(255,255,255,0.08)', padding: '2px 6px', borderRadius: 4 }}>GET /api/users</code> admin-only route on the server and this tab will show the full user directory with role management.
+          <div className="coming-soon-card">
+            <span className="coming-soon-icon">🔒</span>
+            <div className="coming-soon-title">User management not yet available</div>
+            <p className="coming-soon-desc">
+              Add a <code>GET /api/users</code> admin-only route on the server to enable
+              the full user directory with role management.
             </p>
           </div>
         )}
